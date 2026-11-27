@@ -1,7 +1,7 @@
-report,known,path,direction,sequence,chain,block,outcome
-R1,2026-06-06T10:10:00Z,old-1,out,8,CEDAR,c202f,success
-R2,2026-06-06T10:24:00Z,old-1,out,8,CEDAR,c203,absent
-R3,2026-06-06T10:30:00Z,old-1,out,8,CEDAR,c202,success
-R4,2026-06-06T10:37:00Z,old-1,out,9,CEDAR,c204,absent
-R5,2026-06-06T10:30:00Z,old-1,return,3,ALTO,a104,success
-R6,2026-06-06T10:32:00Z,new-2,out,8,CEDAR,c204,success
+report,known,path,direction,sequence,chain,block,outcome,receipt_block
+R1,2026-06-06T10:10:00Z,old-1,out,8,CEDAR,c202f,success,c202f
+R2,2026-06-06T10:24:00Z,old-1,out,8,CEDAR,c203,absent,
+R3,2026-06-06T10:30:00Z,old-1,out,8,CEDAR,c202,success,c202
+R4,2026-06-06T10:37:00Z,old-1,out,9,CEDAR,c204,absent,
+R5,2026-06-06T10:30:00Z,old-1,return,3,ALTO,a104,success,a104
+R6,2026-06-06T10:32:00Z,new-2,out,8,CEDAR,c204,success,c204

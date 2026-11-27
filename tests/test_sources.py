@@ -11,7 +11,7 @@ FIELDS = {
     'opening_balances': ['chain', 'owner', 'asset', 'path', 'units'],
     'blocks': ['arrival', 'chain', 'height', 'hash', 'parent', 'head'],
     'packets': ['path', 'direction', 'sequence', 'block', 'at', 'sender', 'receiver', 'units', 'timeout_height'],
-    'relay_reports': ['report', 'known', 'path', 'direction', 'sequence', 'chain', 'block', 'outcome'],
+    'relay_reports': ['report', 'known', 'path', 'direction', 'sequence', 'chain', 'block', 'outcome', 'receipt_block'],
 }
 
 
@@ -32,7 +32,10 @@ class InputBundleTest(unittest.TestCase):
         blocks = {row['hash']: row for row in records}
         _, records = read_table(DATA, 'channels')
         channels = {row['path']: row for row in records}
-        self.assertNotEqual(relays['R1']['block'], relays['R3']['block'])
+        self.assertNotEqual(relays['R1']['receipt_block'], relays['R3']['receipt_block'])
+        self.assertFalse(relays['R2']['receipt_block'])
+        self.assertLess(int(blocks[relays['R3']['receipt_block']]['height']),
+                        int(blocks[relays['R2']['block']]['height']))
         self.assertEqual(relays['R1']['sequence'], relays['R6']['sequence'])
         self.assertNotEqual(relays['R1']['path'], relays['R6']['path'])
         _, packet_rows = read_table(DATA, 'packets')
