@@ -1,0 +1,6 @@
+chain,owner,asset,path,units
+ALTO,amy,MICA,,200
+ALTO,ESCROW,MICA,old-1,70
+CEDAR,ben,MICA,old-1,70
+ALTO,ESCROW,MICA,new-2,20
+CEDAR,ben,MICA,new-2,20
