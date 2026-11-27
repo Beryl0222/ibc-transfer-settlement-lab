@@ -28,9 +28,20 @@ class InputBundleTest(unittest.TestCase):
     def test_related_source_records(self):
         _, records = read_table(DATA, 'relay_reports')
         relays = {row['report']: row for row in records}
+        _, records = read_table(DATA, 'blocks')
+        blocks = {row['hash']: row for row in records}
+        _, records = read_table(DATA, 'channels')
+        channels = {row['path']: row for row in records}
         self.assertNotEqual(relays['R1']['block'], relays['R3']['block'])
         self.assertEqual(relays['R1']['sequence'], relays['R6']['sequence'])
         self.assertNotEqual(relays['R1']['path'], relays['R6']['path'])
+        _, packet_rows = read_table(DATA, 'packets')
+        packets = {(row['path'], row['direction'], row['sequence']): row for row in packet_rows}
+        self.assertEqual(blocks['a102f']['parent'], blocks['a102']['parent'])
+        self.assertLess(packets['old-1', 'out', '10']['at'], channels['old-1']['closed_at'])
+        self.assertGreater(packets['old-1', 'return', '3']['at'], channels['old-1']['closed_at'])
+        self.assertGreater(packets['old-1', 'out', '11']['at'], channels['old-1']['closed_at'])
+        self.assertEqual(packets['old-1', 'out', '11']['block'], packets['new-2', 'out', '8']['block'])
 
 
 if __name__ == "__main__":
